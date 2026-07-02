@@ -12,8 +12,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:fillViewport="true"
         android:clipToPadding="false"
+        android:fillViewport="true"
         app:layout_constraintBottom_toTopOf="@+id/bottomNavigation"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -36,115 +36,101 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="24dp"
-                android:text="Chọn vùng cơ bạn muốn tập luyện hôm nay"
+                android:text="Chọn nhóm cơ bạn muốn tập hôm nay"
                 android:textColor="#6B7280"
                 android:textSize="14sp" />
 
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/cardTapNguc"
-                    android:clickable="true"
+                    android:id="@+id/cardCoNguc"
                     android:layout_width="0dp"
-                    android:layout_height="160dp"
+                    android:layout_height="140dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="#FEE2E2"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
 
-                    <RelativeLayout
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
                         <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#9CA3AF"
-                            android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#4D000000" />
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_fitness"
+                            app:tint="#DC2626" />
 
                         <TextView
-                            android:id="@+id/tvNguc"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_alignParentBottom="true"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="16dp"
+                            android:layout_marginTop="12dp"
                             android:text="Cơ ngực"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
+                            android:textColor="#991B1B"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_above="@id/tvNguc"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="4dp"
                             android:text="12 bài tập"
-                            android:textColor="#E5E7EB"
-                            android:textSize="13sp" />
-                    </RelativeLayout>
+                            android:textColor="#EF4444"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/cardTapBung"
-                    android:clickable="true"
+                    android:id="@+id/cardCoBung"
                     android:layout_width="0dp"
-                    android:layout_height="160dp"
+                    android:layout_height="140dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="#FEF3C7"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
 
-                    <RelativeLayout
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
                         <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#9CA3AF"
-                            android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#4D000000" />
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_fitness"
+                            app:tint="#D97706" />
 
                         <TextView
-                            android:id="@+id/tvBung"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_alignParentBottom="true"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="16dp"
+                            android:layout_marginTop="12dp"
                             android:text="Cơ bụng"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
+                            android:textColor="#92400E"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_above="@id/tvBung"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="4dp"
                             android:text="15 bài tập"
-                            android:textColor="#E5E7EB"
-                            android:textSize="13sp" />
-                    </RelativeLayout>
+                            android:textColor="#F59E0B"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </androidx.cardview.widget.CardView>
             </LinearLayout>
 
@@ -152,213 +138,144 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/cardTapTay"
-                    android:clickable="true"
+                    android:id="@+id/cardCoTay"
                     android:layout_width="0dp"
-                    android:layout_height="160dp"
+                    android:layout_height="140dp"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="#E0F2FE"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
 
-                    <RelativeLayout
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
                         <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#9CA3AF"
-                            android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#4D000000" />
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_fitness"
+                            app:tint="#0284C7" />
 
                         <TextView
-                            android:id="@+id/tvTay"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_alignParentBottom="true"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="16dp"
+                            android:layout_marginTop="12dp"
                             android:text="Cơ tay &amp; vai"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
+                            android:textColor="#075985"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_above="@id/tvTay"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="4dp"
-                            android:text="20 bài tập"
-                            android:textColor="#E5E7EB"
-                            android:textSize="13sp" />
-                    </RelativeLayout>
+                            android:text="8 bài tập"
+                            android:textColor="#0EA5E9"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/cardTapChan"
-                    android:clickable="true"
+                    android:id="@+id/cardCoChan"
                     android:layout_width="0dp"
-                    android:layout_height="160dp"
+                    android:layout_height="140dp"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    app:cardCornerRadius="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="#E8F5E9"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="2dp">
 
-                    <RelativeLayout
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent">
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
 
                         <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#9CA3AF"
-                            android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#4D000000" />
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_fitness"
+                            app:tint="#16A34A" />
 
                         <TextView
-                            android:id="@+id/tvChan"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_alignParentBottom="true"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="16dp"
+                            android:layout_marginTop="12dp"
                             android:text="Cơ chân &amp; mông"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
+                            android:textColor="#166534"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
-
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_above="@id/tvChan"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="4dp"
-                            android:text="18 bài tập"
-                            android:textColor="#E5E7EB"
-                            android:textSize="13sp" />
-                    </RelativeLayout>
+                            android:text="10 bài tập"
+                            android:textColor="#22C55E"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </androidx.cardview.widget.CardView>
             </LinearLayout>
 
-            <LinearLayout
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardToanThan"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
-                android:weightSum="2">
+                android:layout_height="120dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#F3E8FF"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
 
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cardTapLung"
-                    android:clickable="true"
-                    android:layout_width="0dp"
-                    android:layout_height="160dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="2dp">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="20dp">
 
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#9CA3AF"
-                            android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#4D000000" />
-
-                        <TextView
-                            android:id="@+id/tvLung"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentBottom="true"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="16dp"
-                            android:text="Cơ lưng xô"
-                            android:textColor="#FFFFFF"
-                            android:textSize="18sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_above="@id/tvLung"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="4dp"
-                            android:text="10 bài tập"
-                            android:textColor="#E5E7EB"
-                            android:textSize="13sp" />
-                    </RelativeLayout>
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/cardToanThan"
-                    android:clickable="true"
-                    android:layout_width="0dp"
-                    android:layout_height="160dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="2dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#4B5563"
-                            android:scaleType="centerCrop" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="#66000000" /> <TextView
-                        android:id="@+id/tvToanThan"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentBottom="true"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginBottom="16dp"
-                        android:text="Toàn thân"
-                        android:textColor="#FFFFFF"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:layout_centerVertical="true"
+                        android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_above="@id/tvToanThan"
-                            android:layout_marginStart="16dp"
-                            android:layout_marginBottom="4dp"
-                            android:text="Đốt mỡ (HIIT)"
-                            android:textColor="#A7F3D0"
-                            android:textSize="13sp" />
-                    </RelativeLayout>
-                </androidx.cardview.widget.CardView>
-            </LinearLayout>
+                            android:text="Cardio Toàn Thân"
+                            android:textColor="#6B21A8"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Đốt mỡ siêu tốc - 20 phút"
+                            android:textColor="#9333EA"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_fitness"
+                        app:tint="#7E22CE" />
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

@@ -139,7 +139,6 @@
             android:text="Bạn là người mới? "
             android:textColor="#6B7280"
             android:textSize="15sp" />
-
         <TextView
             android:id="@+id/tvSignUp"
             android:layout_width="wrap_content"

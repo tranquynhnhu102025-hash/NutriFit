@@ -40,6 +40,16 @@
             android:name=".HoSoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ThemLichActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".BatDauTapActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+             android:name=".dangkyActivity" />
     </application>
 
 </manifest>
