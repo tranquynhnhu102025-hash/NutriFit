@@ -1,4 +1,4 @@
-package com.example.nutrifit.models;
+package com.example.nutrifit.models.dto;
 
 public class GoogleLoginRequest {
     private String idToken;

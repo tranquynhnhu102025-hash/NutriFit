@@ -1,4 +1,4 @@
-package com.example.nutrifit.ui.workout;
+package com.example.nutrifit.ui.workout.adapters;
 
 import android.app.AlertDialog;
 import android.content.Context;

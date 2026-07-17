@@ -1,4 +1,4 @@
-package com.example.nutrifit.ui.workout;
+package com.example.nutrifit.ui.workout.adapters;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide; // Import thư viện Glide để load ảnh/GIF
 import com.example.nutrifit.R;
 import com.example.nutrifit.models.BaiTap;
+import com.example.nutrifit.ui.workout.ChiTietBaiTapActivity;
+
 import java.util.List;
 
 public class BaiTapAdapter extends RecyclerView.Adapter<BaiTapAdapter.BaiTapViewHolder> {

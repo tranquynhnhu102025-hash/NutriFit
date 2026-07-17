@@ -6,8 +6,7 @@
     android:orientation="vertical"
     android:padding="24dp"
     android:gravity="center_horizontal"
-    android:background="#FFFFFF"
-    android:src="@mipmap/ic_launcher">
+    android:background="#FFFFFF">
 
     <ImageView
         android:id="@+id/imgLogo"
@@ -15,9 +14,6 @@
         android:layout_height="64dp"
         android:layout_marginTop="60dp"
         android:src="@android:drawable/ic_input_get"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
         app:tint="#2E7D32" />
 
     <TextView
@@ -30,13 +26,12 @@
         android:textStyle="bold" />
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutRegUsername"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:hint="Tên đăng nhập"
-        app:startIconDrawable="@android:drawable/ic_menu_myplaces"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etRegUsername"
             android:layout_width="match_parent"
@@ -45,13 +40,12 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutRegEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:hint="Email"
-        app:startIconDrawable="@android:drawable/ic_dialog_email"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etRegEmail"
             android:layout_width="match_parent"
@@ -60,14 +54,26 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/layoutRegPhone"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Số điện thoại">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etRegPhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="phone" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:hint="Mật khẩu"
-        app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
         app:passwordToggleEnabled="true"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etRegPassword"
             android:layout_width="match_parent"
@@ -80,10 +86,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:hint="Xác nhận mật khẩu"
-        app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
         app:passwordToggleEnabled="true"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etRegConfirmPassword"
             android:layout_width="match_parent"

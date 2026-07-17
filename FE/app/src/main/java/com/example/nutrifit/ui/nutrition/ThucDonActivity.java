@@ -1,4 +1,4 @@
-package com.example.nutrifit.ui;
+package com.example.nutrifit.ui.nutrition;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,10 +6,14 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import android.view.View;
+import android.widget.TextView;
 
 import com.example.nutrifit.R;
 import com.example.nutrifit.ui.home.HomeActivity;
+import com.example.nutrifit.ui.profile.HoSoActivity;
 import com.example.nutrifit.ui.workout.BaiTapActivity;
+import com.example.nutrifit.ui.workout.LichTapActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
@@ -19,6 +23,18 @@ public class ThucDonActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_thuc_don);
+
+        TextView tvToolbarTitle = findViewById(R.id.tvToolbarTitle);
+        if (tvToolbarTitle != null) {
+            tvToolbarTitle.setText("Kế hoạch ăn uống"); // Đổi chữ theo từng trang
+        }
+
+        // TÚM CỔ CÁI AVATAR VÀ BẮT NÓ TÀNG HÌNH
+        View layoutAvatarToolbar = findViewById(R.id.layoutAvatarToolbar);
+        if (layoutAvatarToolbar != null) {
+            // Lệnh GONE sẽ giấu tịt cái avatar đi và xóa luôn khoảng trống của nó
+            layoutAvatarToolbar.setVisibility(View.GONE);
+        }
 
         // 1. Xử lý thanh tìm kiếm món ăn
         String[] danhSachMonAn = {"Phở bò tái", "Sinh tố bơ", "Cơm ức gà luộc", "Salad cá ngừ", "Bún chả", "Cơm tấm", "Phở gà"};
@@ -48,6 +64,10 @@ public class ThucDonActivity extends AppCompatActivity {
                     overridePendingTransition(0, 0);
                     return true;
                 } else if (itemId == R.id.nav_food) {
+                    return true;
+                } else if (itemId == R.id.nav_schedule) {
+                    startActivity(new Intent(this, LichTapActivity.class));
+                    overridePendingTransition(0, 0);
                     return true;
                 } else if (itemId == R.id.nav_workout) {
                     startActivity(new Intent(this, BaiTapActivity.class));

@@ -1,4 +1,6 @@
-package com.example.nutrifit.models;
+package com.example.nutrifit.models.dto;
+import com.example.nutrifit.models.LichTapModel;
+
 import java.util.List;
 
 public class LichTapResponse {

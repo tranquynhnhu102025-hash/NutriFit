@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F4F4F6"
-    tools:context=".HoSoActivity">
+    tools:context=".ui.profile.HoSoActivity">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -128,8 +128,10 @@
         app:elevation="24dp"
         app:itemIconTint="#2E7D32"
         app:itemTextColor="#2E7D32"
-        app:labelVisibilityMode="labeled"
+        app:labelVisibilityMode="selected"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:menu="@menu/bottom_nav_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,4 +1,4 @@
-package com.example.nutrifit.ui;
+package com.example.nutrifit.ui.workout;
 
 import android.os.Bundle;
 import android.os.CountDownTimer;

@@ -1,4 +1,6 @@
-package com.example.nutrifit.models;
+package com.example.nutrifit.models.dto;
+import com.example.nutrifit.models.BaiTap;
+
 import java.util.List;
 
 public class BaiTapResponse {
