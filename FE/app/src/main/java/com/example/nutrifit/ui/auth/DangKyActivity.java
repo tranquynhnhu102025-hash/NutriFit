@@ -1,4 +1,4 @@
-package com.example.nutrifit;
+package com.example.nutrifit.ui;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -7,6 +7,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.nutrifit.R;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class dangkyActivity extends AppCompatActivity  {

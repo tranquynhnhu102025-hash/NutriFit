@@ -1,4 +1,4 @@
-package com.example.nutrifit;
+package com.example.nutrifit.ui;
 
 import android.app.TimePickerDialog;
 import android.os.Bundle;
@@ -6,6 +6,8 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.nutrifit.R;
 import com.google.android.material.button.MaterialButton;
 import java.util.Calendar;
 import java.util.Locale;

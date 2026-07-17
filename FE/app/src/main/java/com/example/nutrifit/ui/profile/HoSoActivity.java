@@ -1,4 +1,4 @@
-package com.example.nutrifit;
+package com.example.nutrifit.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,6 +10,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 // Import thư viện thanh điều hướng
+import com.example.nutrifit.R;
+import com.example.nutrifit.ui.home.HomeActivity;
+import com.example.nutrifit.ui.workout.BaiTapActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class HoSoActivity extends AppCompatActivity {

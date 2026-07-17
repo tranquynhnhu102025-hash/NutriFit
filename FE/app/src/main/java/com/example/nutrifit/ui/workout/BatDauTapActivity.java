@@ -1,4 +1,4 @@
-package com.example.nutrifit;
+package com.example.nutrifit.ui;
 
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -6,6 +6,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.nutrifit.R;
 import com.google.android.material.button.MaterialButton;
 import java.util.Locale;
 

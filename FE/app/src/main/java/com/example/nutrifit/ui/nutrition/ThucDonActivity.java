@@ -1,4 +1,4 @@
-package com.example.nutrifit;
+package com.example.nutrifit.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,6 +6,10 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.nutrifit.R;
+import com.example.nutrifit.ui.home.HomeActivity;
+import com.example.nutrifit.ui.workout.BaiTapActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 

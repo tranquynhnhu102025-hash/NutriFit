@@ -1,10 +1,11 @@
-package com.example.nutrifit;
+package com.example.nutrifit.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 // Import thêm thư viện này cho thanh điều hướng
+import com.example.nutrifit.R;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class HomeActivity extends AppCompatActivity {
