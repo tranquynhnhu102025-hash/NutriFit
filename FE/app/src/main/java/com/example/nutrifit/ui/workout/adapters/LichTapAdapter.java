@@ -42,23 +42,20 @@ public class LichTapAdapter extends RecyclerView.Adapter<LichTapAdapter.LichTapV
     @Override
     public void onBindViewHolder(@NonNull LichTapViewHolder holder, int position) {
         LichTapModel item = mListLichTap.get(position);
-
-        // FIX LỖI 2: Lấy Context ngay từ đầu bọc lại xài cho an toàn
         Context context = holder.itemView.getContext();
 
-        holder.tvGioTap.setText(item.getGioTap());
+        // 1. ĐỔ DỮ LIỆU VÀO ĐÚNG CÁC ID MỚI
         holder.tvTenBaiTap.setText(item.getTenBaiTap());
-        holder.tvMoTa.setText(item.getMoTa());
+        holder.tvThoiGian.setText(item.getGioTap()); // Hiển thị giờ tập ra thẻ
 
-        // Xử lý Click nút Xóa
-        holder.imgDelete.setOnClickListener(v -> {
-            // FIX LỖI 3: Lấy vị trí thời gian thực tế của bài tập, chống xóa nhầm
+        // 2. XỬ LÝ CLICK NÚT THÙNG RÁC MÀU ĐỎ (đã đổi ID thành btnXoaLich)
+        holder.btnXoaLich.setOnClickListener(v -> {
             int currentPosition = holder.getAdapterPosition();
             if (currentPosition == RecyclerView.NO_POSITION) return;
 
             new AlertDialog.Builder(context)
                     .setTitle("Xóa bài tập")
-                    .setMessage("Mày có chắc muốn xóa bài '" + item.getTenBaiTap() + "' khỏi lịch hôm nay không?")
+                    .setMessage("Bạn có chắc muốn xóa bài '" + item.getTenBaiTap() + "' khỏi lịch hôm nay không?")
                     .setPositiveButton("Xóa luôn", (dialog, which) -> {
 
                         ApiService apiService = RetrofitClient.getApiService();
@@ -68,7 +65,7 @@ public class LichTapAdapter extends RecyclerView.Adapter<LichTapAdapter.LichTapV
                                 if (response.isSuccessful()) {
                                     Toast.makeText(context, "Đã xóa thành công!", Toast.LENGTH_SHORT).show();
 
-                                    // Xóa Data và cập nhật lại giao diện RecyclerView
+                                    // Xóa Data và cập nhật lại giao diện RecyclerView mượt mà
                                     mListLichTap.remove(currentPosition);
                                     notifyItemRemoved(currentPosition);
                                 } else {
@@ -97,19 +94,17 @@ public class LichTapAdapter extends RecyclerView.Adapter<LichTapAdapter.LichTapV
     }
 
     public class LichTapViewHolder extends RecyclerView.ViewHolder {
-        TextView tvGioTap, tvTenBaiTap, tvMoTa;
 
-        // FIX LỖI 1: Khai báo imgDelete vào đây để nó không báo đỏ
-        ImageView imgDelete;
+        // 3. KHAI BÁO ĐÚNG 3 BIẾN THEO GIAO DIỆN XML MỚI
+        TextView tvTenBaiTap, tvThoiGian;
+        ImageView btnXoaLich;
 
         public LichTapViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvGioTap = itemView.findViewById(R.id.tvGioTap);
+            // 4. ÁNH XẠ ID CHUẨN XÁC
             tvTenBaiTap = itemView.findViewById(R.id.tvTenBaiTap);
-            tvMoTa = itemView.findViewById(R.id.tvMoTa);
-
-            // Ánh xạ id ở đây luôn
-            imgDelete = itemView.findViewById(R.id.imgDelete);
+            tvThoiGian = itemView.findViewById(R.id.tvThoiGian);
+            btnXoaLich = itemView.findViewById(R.id.btnXoaLich);
         }
     }
 }

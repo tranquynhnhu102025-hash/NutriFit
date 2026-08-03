@@ -30,7 +30,7 @@ import retrofit2.Response;
 public class ThemLichActivity extends AppCompatActivity {
 
     private AutoCompleteTextView spnNhomCo, spnChiTietBaiTap;
-    private TextInputEditText edtNgayTap, edtThoiLuong; // edtThoiLuong giờ sẽ dùng để chứa Giờ Tập
+    private TextInputEditText edtNgayTap, edtThoiLuong;
     private MaterialButton btnLuuLichTap;
     private ImageView btnBack;
 
@@ -52,6 +52,19 @@ public class ThemLichActivity extends AppCompatActivity {
         btnLuuLichTap = findViewById(R.id.btnLuuLichTap);
         btnBack.setOnClickListener(v -> finish());
 
+        // =======================================================
+        // PHẦN MỚI THÊM: ÉP MENU XỔ XUỐNG NGAY KHI CHẠM VÀO
+        // =======================================================
+        spnNhomCo.setOnClickListener(v -> spnNhomCo.showDropDown());
+        spnChiTietBaiTap.setOnClickListener(v -> spnChiTietBaiTap.showDropDown());
+
+        // PHẦN MỚI THÊM: KHÓA BÀN PHÍM ẢO CHO CÁC Ô BẤM (để không bị nhảy bàn phím che khuất)
+        edtNgayTap.setFocusable(false);
+        edtNgayTap.setClickable(true);
+        edtThoiLuong.setFocusable(false);
+        edtThoiLuong.setClickable(true);
+        // =======================================================
+
         // 1. SETUP NHÓM CƠ
         String[] danhSachNhomCo = {"Ngực", "Bụng", "Tay", "Vai", "Chân", "Mông", "Cardio"};
         ArrayAdapter<String> adapterNhomCo = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, danhSachNhomCo);
@@ -70,7 +83,6 @@ public class ThemLichActivity extends AppCompatActivity {
             // Lục lọi trong list lấy ra đúng cái ID của bài tập này
             for (BaiTap bai : currentListBaiTap) {
                 if (bai.getTenBaiTap().equals(tenBaiDuocChon)) {
-                    // FIX LỖI Ở ĐÂY NÈ: Ép cái ID (dù là String hay Int) về số nguyên chuẩn xác!
                     selectedIdBaiTap = Integer.parseInt(String.valueOf(bai.getId()));
                     break;
                 }
@@ -128,7 +140,6 @@ public class ThemLichActivity extends AppCompatActivity {
                         Toast.makeText(ThemLichActivity.this, "Đã lưu lịch tập!", Toast.LENGTH_SHORT).show();
                         finish(); // Đóng trang, văng về trang Lịch Tập
                     } else {
-                        // NÂNG CẤP MẮT THẦN: In ra cả mã code (400, 500) để biết ai đang chặn m
                         try {
                             String errBody = response.errorBody() != null ? response.errorBody().string() : "Data rỗng";
                             Toast.makeText(ThemLichActivity.this, "Mã Lỗi " + response.code() + ": " + errBody, Toast.LENGTH_LONG).show();
@@ -167,6 +178,9 @@ public class ThemLichActivity extends AppCompatActivity {
 
                         ArrayAdapter<String> adapterChiTiet = new ArrayAdapter<>(ThemLichActivity.this, android.R.layout.simple_dropdown_item_1line, tenBaiTapList);
                         spnChiTietBaiTap.setAdapter(adapterChiTiet);
+
+                        // PHẦN MỚI THÊM: Load xong tự động xổ danh sách ra luôn cho người dùng chọn
+                        spnChiTietBaiTap.showDropDown();
                     } else {
                         Toast.makeText(ThemLichActivity.this, "Trống trơn, không có bài nào!", Toast.LENGTH_SHORT).show();
                     }
