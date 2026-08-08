@@ -4,19 +4,14 @@ import com.google.gson.annotations.SerializedName;
 
 public class LichTapModel {
 
-    // Ánh xạ chính xác từng chữ cái từ C# JSON nhả ra
-    @SerializedName("IdChiTiet")
+    @SerializedName("idChiTiet")
     private int idChiTiet;
-
-    @SerializedName("GioTap")
+    @SerializedName("gioTap")
     private String gioTap;
-
-    @SerializedName("TenBaiTap")
+    @SerializedName("tenBaiTap")
     private String tenBaiTap;
-
-    @SerializedName("MoTa")
+    @SerializedName("moTa")
     private String moTa;
-
     // Getters
     public int getIdChiTiet() { return idChiTiet; }
     public String getGioTap() { return gioTap; }

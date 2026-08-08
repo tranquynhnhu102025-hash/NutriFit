@@ -2,6 +2,7 @@ package com.example.nutrifit.ui.workout;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
@@ -65,6 +66,14 @@ public class ThemLichActivity extends AppCompatActivity {
         edtThoiLuong.setClickable(true);
         // =======================================================
 
+        // =======================================================
+        // NHẬN NGÀY TỪ MÀN HÌNH CHÍNH TRUYỀN SANG VÀ ĐIỀN SẴN VÀO Ô
+        // =======================================================
+        String ngayDuocTruyenSang = getIntent().getStringExtra("NGAY_TRUYEN_SANG");
+        if (ngayDuocTruyenSang != null && !ngayDuocTruyenSang.isEmpty()) {
+            edtNgayTap.setText(ngayDuocTruyenSang);
+        }
+
         // 1. SETUP NHÓM CƠ
         String[] danhSachNhomCo = {"Ngực", "Bụng", "Tay", "Vai", "Chân", "Mông", "Cardio"};
         ArrayAdapter<String> adapterNhomCo = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, danhSachNhomCo);
@@ -95,7 +104,7 @@ public class ThemLichActivity extends AppCompatActivity {
             DatePickerDialog datePickerDialog = new DatePickerDialog(
                     this,
                     (view1, selectedYear, selectedMonth, selectedDay) -> {
-                        // Ép thành chuỗi 2026-07-17 cho C# nó hiểu
+                        // Ép thành chuỗi chuẩn cho C# nó hiểu
                         String selectedDate = String.format("%04d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay);
                         edtNgayTap.setText(selectedDate);
                     },
@@ -129,8 +138,12 @@ public class ThemLichActivity extends AppCompatActivity {
                 return;
             }
 
-            // Tạo Request gửi lên mạng (Tạm hardcode idNguoiDung = 1)
-            AddLichTapRequest request = new AddLichTapRequest(1, ngayTap, selectedIdBaiTap, gioTap, "Tự tập qua app");
+            // ĐÃ FIX XONG CHỖ NÀY: Lấy ID người dùng thực tế từ bộ nhớ ra
+            SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+            int currentUserId = sharedPreferences.getInt("id_nguoi_dung", 1);
+
+            // Truyền currentUserId vào request thay vì viết cứng số 1
+            AddLichTapRequest request = new AddLichTapRequest(currentUserId, ngayTap, selectedIdBaiTap, gioTap, "Tự tập qua app");
 
             ApiService apiService = RetrofitClient.getApiService();
             apiService.addLichTap(request).enqueue(new Callback<JsonObject>() {

@@ -8,6 +8,7 @@ import com.example.nutrifit.models.dto.LichTapResponse;
 import com.example.nutrifit.models.dto.LoginRequest;
 import com.example.nutrifit.models.dto.RegisterRequest;
 import com.google.gson.JsonObject;
+import retrofit2.http.Path;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -39,4 +40,16 @@ public interface ApiService {
     @DELETE("LichTap/delete/{id}")
     Call<com.google.gson.JsonObject> deleteLichTap(@retrofit2.http.Path("id") int idChiTiet);
 
+    @GET("LichTap/get-by-user")
+    Call<java.util.List<com.example.nutrifit.models.LichTapModel>> getLichTapByUserId(@Query("idNguoiDung") int idNguoiDung);
+    // ================== THỰC ĐƠN ==================
+    // BỎ CHỮ api/ ĐI NHÉ
+    @POST("ThucDon/add")
+    Call<com.google.gson.JsonObject> addThucDon(@Body com.example.nutrifit.models.dto.AddThucDonRequest request);
+
+    @GET("ThucDon/get-by-date")
+    Call<com.google.gson.JsonObject> getThucDonTheoNgay(@Query("idNguoiDung") int idNguoiDung, @Query("ngay") String ngay);
+
+    @DELETE("ThucDon/delete/{id}")
+    Call<com.google.gson.JsonObject> deleteThucDon(@Path("id") int id);
 }
