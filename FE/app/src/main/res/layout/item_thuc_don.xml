@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:padding="16dp">
+
+        <!-- CHÍNH LÀ CHỖ NÀY ĐÂY: Đã gắn thêm ID imgMonAn và chỉnh lại size một chút để chứa ảnh cho đẹp -->
+        <ImageView
+            android:id="@+id/imgMonAn"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:background="#F1F5F9"
+            android:src="@drawable/ic_restaurant"
+            app:tint="#2E7D32" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvBuaAn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bữa trưa"
+                android:textColor="#64748B"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvTenMonAn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tên món ăn"
+                android:textColor="#1E293B"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCaloMonAn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 kcal"
+            android:textColor="#2E7D32"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/btnXoaMonAn"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:src="@android:drawable/ic_menu_delete"
+            app:tint="#EF4444" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
